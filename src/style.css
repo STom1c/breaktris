@@ -1,0 +1,75 @@
+
+:root {
+  --bg-color: #121212;
+  --grid-bg: #1e1e1e;
+  --text-color: #fff;
+  --neon-blue: #0ff;
+  --neon-pink: #f0f;
+  --neon-green: #0f0;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden;
+}
+
+#app {
+  max-width: 1280px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+}
+
+canvas {
+  background-color: var(--grid-bg);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+  border: 2px solid #333;
+}
+
+.overlay {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  text-align: left;
+  pointer-events: none;
+}
+
+h1 {
+  font-size: 2em;
+  line-height: 1.1;
+  text-shadow: 0 0 10px var(--neon-blue);
+  margin: 0 0 10px 0;
+}
+
+.score-board {
+  font-size: 1.5em;
+  font-weight: bold;
+  color: var(--neon-green);
+}
+
+.phase-indicator {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 4em;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.1);
+  text-transform: uppercase;
+  pointer-events: none;
+  z-index: 10;
+  transition: all 0.5s;
+}
+
+.phase-indicator.active {
+  color: var(--neon-pink);
+  text-shadow: 0 0 20px var(--neon-pink);
+  opacity: 1;
+}
