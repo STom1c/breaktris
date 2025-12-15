@@ -23,6 +23,10 @@ export const KEY_CODES = {
     DOWN: 'ArrowDown', // Soft Drop
     SPACE: 'Space', // Hard Drop / Shoot
     ENTER: 'Enter', // Start
+    P: 'KeyP',
+    R: 'KeyR',
+    L: 'KeyL',
+    ESC: 'Escape',
 };
 
 export const PHASES = {

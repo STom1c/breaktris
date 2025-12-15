@@ -9,8 +9,11 @@ export class Ball {
         this.radius = 5;
 
         // Random velocity downwards
-        this.dx = (Math.random() - 0.5) * 8;
-        this.dy = 4 + Math.random() * 2; // Always down initially
+        // Base speed increases with level
+        const baseSpeed = 4 + (game.level * 0.5);
+
+        this.dx = (Math.random() - 0.5) * (baseSpeed * 2);
+        this.dy = baseSpeed + Math.random() * 2; // Always down initially
 
         this.active = true;
     }

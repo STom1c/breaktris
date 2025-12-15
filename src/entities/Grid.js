@@ -1,5 +1,6 @@
 
 import { BLOCK_SIZE, COLORS } from '../utils/Constants.js';
+import { draw3DBlock } from '../utils/Draw.js';
 
 export class Grid {
     constructor(cols, rows) {
@@ -63,6 +64,12 @@ export class Grid {
         return linesCleared;
     }
 
+    // Check if specific row index has any blocks
+    hasBlocksInRow(rowIndex) {
+        if (rowIndex < 0 || rowIndex >= this.rows) return false;
+        return this.grid[rowIndex].some(val => val !== 0);
+    }
+
     draw(ctx) {
         this.grid.forEach((row, r) => {
             row.forEach((value, c) => {
@@ -74,12 +81,6 @@ export class Grid {
     }
 
     drawBlock(ctx, x, y, color) {
-        ctx.fillStyle = color;
-        ctx.fillRect(x * BLOCK_SIZE, y * BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE);
-
-        // Bevel/Border effect
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
-        ctx.strokeRect(x * BLOCK_SIZE, y * BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE);
+        draw3DBlock(ctx, x * BLOCK_SIZE, y * BLOCK_SIZE, BLOCK_SIZE, color);
     }
 }

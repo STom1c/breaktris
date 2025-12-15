@@ -15,8 +15,16 @@ export class TetrisPhase {
     }
 
     spawnPiece() {
-        const typeId = Math.floor(Math.random() * 7) + 1; // 1-7
-        this.activePiece = new Tetromino(typeId);
+        if (!this.nextPiece) {
+            this.nextPiece = new Tetromino(Math.floor(Math.random() * 7) + 1);
+        }
+
+        this.activePiece = this.nextPiece;
+        this.activePiece.x = 3;
+        this.activePiece.y = -2;
+
+        // Generate new next piece
+        this.nextPiece = new Tetromino(Math.floor(Math.random() * 7) + 1);
 
         // Check immediate collision (Game Over)
         if (!this.isValidMove(this.activePiece.x, this.activePiece.y, this.activePiece.shape)) {
@@ -63,6 +71,12 @@ export class TetrisPhase {
             this.lastMove = now;
         }
 
+        // Hard Drop (Space)
+        if (this.game.input.isDown(KEY_CODES.SPACE)) {
+            this.hardDrop();
+            this.lastMove = now + 200; // Debounce to prevent accidental double drops
+        }
+
         // Rotate (Need better debouncing or single-press logic)
         // For now, strict debounce might feel unresponsive. Ideally InputHandler emits events.
         // Let's hack: InputHandler check if key was *just* pressed? 
@@ -87,6 +101,18 @@ export class TetrisPhase {
         if (this.isValidMove(this.activePiece.x, this.activePiece.y + 1, this.activePiece.shape)) {
             this.activePiece.y++;
         } else {
+            this.lock();
+        }
+    }
+
+    hardDrop() {
+        if (!this.activePiece) return;
+
+        while (this.activePiece && this.isValidMove(this.activePiece.x, this.activePiece.y + 1, this.activePiece.shape)) {
+            this.activePiece.y++;
+        }
+        // Force lock even if it didn't move (e.g. at bottom)
+        if (this.activePiece) {
             this.lock();
         }
     }
@@ -140,6 +166,12 @@ export class TetrisPhase {
                 this.activePiece = null;
                 return; // Stop Tetris phase immediately
             }
+        }
+
+        // Check "Top Out" Condition (Block in Row 0)
+        if (this.game.grid.hasBlocksInRow(0)) {
+            this.game.gameOver();
+            return;
         }
 
         this.activePiece = null; // Will spawn next frame
