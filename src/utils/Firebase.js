@@ -7,9 +7,9 @@ import { getFirestore, collection, addDoc, query, orderBy, limit, getDocs } from
 // TODO: Replace with user's specific config
 const firebaseConfig = {
     apiKey: "YOUR_API_KEY",
-    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-    projectId: "YOUR_PROJECT_ID",
-    storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
+    authDomain: "breaktris-78860.firebaseapp.com",
+    projectId: "breaktris-78860",
+    storageBucket: "breaktris-78860.firebasestorage.app",
     messagingSenderId: "SENDER_ID",
     appId: "APP_ID"
 };
